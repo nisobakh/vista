@@ -76,7 +76,7 @@ Sample results: 90-day net $52,525.19 → **$16,749.67**; last-7-day net +$2,937
 - [ ] GitHub Actions: typecheck, test, eval, build
 - [x] zod 3.25.76 → 4.6.7 (GHSA-mrhx-c7xc-m3w5). OpenAI SDK 6.21 peer range `^3.25 || ^4.0`; its helper uses the v4 path. Schema behaviour unchanged; `npm audit --omit=dev`: 0 vulnerabilities
 - [ ] Decide what to commit from `screenshots/` (~33 MB across phases) and `.claude/skills/impeccable/scripts/` (unused engine)
-- [ ] Deploy (only with approval)
+- [x] Deployed 2026-12-01: `181ce85` to Vercel project `cash-flow-copilot`, production domain vista-cash.vercel.app; preview and production verified (29/29 browser checks on production); live AI off
 
 ## Open bugs and limitations
 - Real Square/bank exports are rejected with a clear message but aren't supported yet (the onboarding copy now says so).

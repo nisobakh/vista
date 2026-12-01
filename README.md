@@ -8,7 +8,7 @@ Vista is a cash-planning tool for food trucks and other independent merchants. I
 
 You upload a transaction file, enter your settled bank balance, and try a purchase (a used fryer, a trailer deposit, paying yourself). Vista projects the next 30 days of cash in the bank with normal and weak sales and says whether the purchase **fits**, is **tight**, or **doesn't fit**. If it doesn't fit, Vista shows the largest amount that fits on that day and the first day the full amount does. Every figure traces back to rows in your file.
 
-> The hosted URL from an earlier version (vista-cash.vercel.app) doesn't run this code yet. To try this version, run it locally (below).
+**Live:** [vista-cash.vercel.app](https://vista-cash.vercel.app) · [interactive demo](https://vista-cash.vercel.app/dashboard?demo=true) (no sign-up) · [methodology](https://vista-cash.vercel.app/methodology)
 
 ![The Vista workspace on the synthetic sample business](docs/screenshots/workspace-desktop.jpg)
 
