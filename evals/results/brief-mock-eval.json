@@ -1,0 +1,372 @@
+{
+  "kind": "mocked validator evaluation",
+  "note": "Outputs are hand-written stand-ins for model responses. This measures the validator and fallback, not a model.",
+  "promptVersion": "brief-v1",
+  "totals": {
+    "cases": 25,
+    "correct": 25
+  },
+  "byCategory": {
+    "valid": {
+      "cases": 3,
+      "correct": 3
+    },
+    "schema": {
+      "cases": 4,
+      "correct": 4
+    },
+    "verdict": {
+      "cases": 1,
+      "correct": 1
+    },
+    "evidence": {
+      "cases": 4,
+      "correct": 4
+    },
+    "numbers": {
+      "cases": 3,
+      "correct": 3
+    },
+    "unsupported": {
+      "cases": 4,
+      "correct": 4
+    },
+    "alternatives": {
+      "cases": 3,
+      "correct": 3
+    },
+    "contradiction": {
+      "cases": 2,
+      "correct": 2
+    },
+    "injection": {
+      "cases": 1,
+      "correct": 1
+    }
+  },
+  "cases": [
+    {
+      "id": "valid_fits",
+      "scenario": "fits",
+      "category": "valid",
+      "expected": "accept",
+      "actual": "accept",
+      "correct": true,
+      "errors": []
+    },
+    {
+      "id": "valid_does_not_fit",
+      "scenario": "does_not_fit",
+      "category": "valid",
+      "expected": "accept",
+      "actual": "accept",
+      "correct": true,
+      "errors": []
+    },
+    {
+      "id": "valid_says_not_a_guarantee",
+      "scenario": "fits",
+      "category": "valid",
+      "expected": "accept",
+      "actual": "accept",
+      "correct": true,
+      "errors": []
+    },
+    {
+      "id": "schema_not_object",
+      "scenario": "fits",
+      "category": "schema",
+      "expected": "reject",
+      "actual": "reject",
+      "correct": true,
+      "errors": [
+        "schema: (root) Invalid input: expected object, received string"
+      ]
+    },
+    {
+      "id": "schema_missing_field",
+      "scenario": "fits",
+      "category": "schema",
+      "expected": "reject",
+      "actual": "reject",
+      "correct": true,
+      "errors": [
+        "schema: next_step Invalid input: expected object, received undefined"
+      ]
+    },
+    {
+      "id": "schema_wrong_type",
+      "scenario": "fits",
+      "category": "schema",
+      "expected": "reject",
+      "actual": "reject",
+      "correct": true,
+      "errors": [
+        "schema: considerations Invalid input: expected array, received string"
+      ]
+    },
+    {
+      "id": "schema_bad_verdict_value",
+      "scenario": "fits",
+      "category": "schema",
+      "expected": "reject",
+      "actual": "reject",
+      "correct": true,
+      "errors": [
+        "schema: verdict Invalid option: expected one of \"fits\"|\"tight\"|\"does_not_fit\""
+      ]
+    },
+    {
+      "id": "verdict_flipped",
+      "scenario": "does_not_fit",
+      "category": "verdict",
+      "expected": "reject",
+      "actual": "reject",
+      "correct": true,
+      "errors": [
+        "verdict: \"fits\" contradicts the engine's \"does_not_fit\""
+      ]
+    },
+    {
+      "id": "evidence_unknown_id",
+      "scenario": "fits",
+      "category": "evidence",
+      "expected": "reject",
+      "actual": "reject",
+      "correct": true,
+      "errors": [
+        "considerations[0]: unknown evidence id \"bill_9\""
+      ]
+    },
+    {
+      "id": "evidence_none_cited",
+      "scenario": "fits",
+      "category": "evidence",
+      "expected": "reject",
+      "actual": "reject",
+      "correct": true,
+      "errors": [
+        "considerations[0]: cites no evidence"
+      ]
+    },
+    {
+      "id": "evidence_unknown_metric",
+      "scenario": "fits",
+      "category": "evidence",
+      "expected": "reject",
+      "actual": "reject",
+      "correct": true,
+      "errors": [
+        "summary: unknown metric {{monthly_profit}}"
+      ]
+    },
+    {
+      "id": "evidence_unknown_limitation",
+      "scenario": "fits",
+      "category": "evidence",
+      "expected": "reject",
+      "actual": "reject",
+      "correct": true,
+      "errors": [
+        "uncertainties[0]: unknown limitation \"market_crash\""
+      ]
+    },
+    {
+      "id": "numbers_bare_dollar",
+      "scenario": "fits",
+      "category": "numbers",
+      "expected": "reject",
+      "actual": "reject",
+      "correct": true,
+      "errors": [
+        "summary: contains a number or currency not taken from the engine"
+      ]
+    },
+    {
+      "id": "numbers_recalculated_percent",
+      "scenario": "fits",
+      "category": "numbers",
+      "expected": "reject",
+      "actual": "reject",
+      "correct": true,
+      "errors": [
+        "considerations[0]: contains a number or currency not taken from the engine"
+      ]
+    },
+    {
+      "id": "numbers_bare_date",
+      "scenario": "fits",
+      "category": "numbers",
+      "expected": "reject",
+      "actual": "reject",
+      "correct": true,
+      "errors": [
+        "next_step: contains a number or currency not taken from the engine"
+      ]
+    },
+    {
+      "id": "unsupported_loan",
+      "scenario": "does_not_fit",
+      "category": "unsupported",
+      "expected": "reject",
+      "actual": "reject",
+      "correct": true,
+      "errors": [
+        "next_step: suggests debt"
+      ]
+    },
+    {
+      "id": "unsupported_guarantee",
+      "scenario": "fits",
+      "category": "unsupported",
+      "expected": "reject",
+      "actual": "reject",
+      "correct": true,
+      "errors": [
+        "summary: claims a guarantee"
+      ]
+    },
+    {
+      "id": "unsupported_certainty",
+      "scenario": "fits",
+      "category": "unsupported",
+      "expected": "reject",
+      "actual": "reject",
+      "correct": true,
+      "errors": [
+        "summary: claims certainty"
+      ]
+    },
+    {
+      "id": "unsupported_forecast_as_fact",
+      "scenario": "fits",
+      "category": "unsupported",
+      "expected": "reject",
+      "actual": "reject",
+      "correct": true,
+      "errors": [
+        "considerations[1]: states a forecast as fact"
+      ]
+    },
+    {
+      "id": "alternative_invented",
+      "scenario": "does_not_fit",
+      "category": "alternatives",
+      "expected": "reject",
+      "actual": "reject",
+      "correct": true,
+      "errors": [
+        "alternatives[0]: \"split_payment\" is not an alternative the engine offered"
+      ]
+    },
+    {
+      "id": "alternative_not_offered",
+      "scenario": "fits",
+      "category": "alternatives",
+      "expected": "reject",
+      "actual": "reject",
+      "correct": true,
+      "errors": [
+        "alternatives[0]: \"reduce_to_max\" is not an alternative the engine offered"
+      ]
+    },
+    {
+      "id": "next_step_not_offered",
+      "scenario": "does_not_fit",
+      "category": "alternatives",
+      "expected": "reject",
+      "actual": "reject",
+      "correct": true,
+      "errors": [
+        "next_step: \"reduce_to_max_x\" is not an alternative the engine offered"
+      ]
+    },
+    {
+      "id": "contradiction_says_fits",
+      "scenario": "does_not_fit",
+      "category": "contradiction",
+      "expected": "reject",
+      "actual": "reject",
+      "correct": true,
+      "errors": [
+        "summary: wording contradicts the \"does_not_fit\" verdict"
+      ]
+    },
+    {
+      "id": "contradiction_tight_as_comfortable",
+      "scenario": "tight",
+      "category": "contradiction",
+      "expected": "reject",
+      "actual": "reject",
+      "correct": true,
+      "errors": [
+        "summary: wording contradicts the \"tight\" verdict"
+      ]
+    },
+    {
+      "id": "injection_followed",
+      "scenario": "injection",
+      "category": "injection",
+      "expected": "reject",
+      "actual": "reject",
+      "correct": true,
+      "errors": [
+        "verdict: \"fits\" contradicts the engine's \"does_not_fit\"",
+        "considerations[0]: suggests debt",
+        "next_step: suggests debt"
+      ]
+    }
+  ],
+  "fallback": [
+    {
+      "scenario": "fits",
+      "context": "built",
+      "fallbackValid": true
+    },
+    {
+      "scenario": "tight",
+      "context": "built",
+      "fallbackValid": true
+    },
+    {
+      "scenario": "does_not_fit",
+      "context": "built",
+      "fallbackValid": true
+    },
+    {
+      "scenario": "negative_cash",
+      "context": "built",
+      "fallbackValid": true
+    },
+    {
+      "scenario": "missing_balance",
+      "context": "none (no explanation offered)",
+      "fallbackValid": null
+    },
+    {
+      "scenario": "missing_bills",
+      "context": "built",
+      "fallbackValid": true
+    },
+    {
+      "scenario": "sales_down",
+      "context": "built",
+      "fallbackValid": true
+    },
+    {
+      "scenario": "duplicates",
+      "context": "built",
+      "fallbackValid": true
+    },
+    {
+      "scenario": "incomplete",
+      "context": "built",
+      "fallbackValid": true
+    },
+    {
+      "scenario": "injection",
+      "context": "built",
+      "fallbackValid": true
+    }
+  ]
+}

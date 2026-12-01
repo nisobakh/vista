@@ -1,0 +1,51 @@
+{
+  "label": "Pre-generated AI example for the sample workspace. Not generated live.",
+  "scenario": "fits: sample business, replacement generator $1,200 in two days, bank $4,100, reserve $1,000",
+  "model": "gpt-6-luna",
+  "servedModel": "gpt-6-luna",
+  "promptVersion": "brief-v1",
+  "settings": {
+    "reasoning_effort": "none",
+    "maxCompletionTokens": 700,
+    "timeoutMs": 15000,
+    "retries": 0,
+    "runsPerScenario": 1,
+    "api": "chat.completions.parse + json_schema (strict)"
+  },
+  "generatedAt": "2026-12-01T00:08:03.610Z",
+  "source": "evals/results/brief-live-eval.json (row: fits), copied unedited",
+  "contextHash": "92d612d2",
+  "brief": {
+    "verdict": "fits",
+    "summary": "The purchase fits: even with weak sales, the lowest projected balance stays above your reserve.",
+    "considerations": [
+      {
+        "text": "After buying the equipment for {{purchase_amount}} on {{purchase_date}}, the weak-sales low is {{lowest_weak}} on {{lowest_weak_date}}, above your reserve of {{reserve}}.",
+        "evidence_ids": [
+          "decision",
+          "lowest_point"
+        ]
+      }
+    ],
+    "uncertainties": [
+      {
+        "text": "Some bills may be missing from the projection.",
+        "limitation_id": "bills_may_be_missing"
+      },
+      {
+        "text": "The starting bank balance was entered by you.",
+        "limitation_id": "bank_balance_user_entered"
+      }
+    ],
+    "alternatives": [
+      {
+        "alternative_id": "proceed_as_planned",
+        "reason": "The projection shows the purchase keeps your reserve, even with weak sales."
+      }
+    ],
+    "next_step": {
+      "text": "Proceed as planned, if the projected bills and starting balance are accurate.",
+      "alternative_id": "proceed_as_planned"
+    }
+  }
+}

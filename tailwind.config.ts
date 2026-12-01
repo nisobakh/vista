@@ -11,8 +11,10 @@ const config: Config = {
 	theme: {
 		extend: {
 			fontFamily: {
-				sans: ['var(--font-dm-sans)', 'system-ui', 'sans-serif'],
-				mono: ['var(--font-jetbrains-mono)', 'monospace'],
+				sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+				// No serif in the product: the old class name maps to the UI face.
+				serif: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+				mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
 			},
 			colors: {
         background: 'hsl(var(--background))',
@@ -60,6 +62,19 @@ const config: Config = {
           foreground: 'hsl(var(--info-foreground))',
           bg: 'hsl(var(--info-bg))',
         },
+        paper: 'hsl(var(--paper))',
+        sunk: 'hsl(var(--sunk))',
+        ink: {
+          DEFAULT: 'hsl(var(--ink))',
+          2: 'hsl(var(--ink-2))',
+          3: 'hsl(var(--ink-3))',
+        },
+        rule: 'hsl(var(--rule))',
+        surface: 'hsl(var(--surface))',
+        brand: { DEFAULT: 'hsl(var(--brand))', ink: 'hsl(var(--brand-ink))' },
+        forest: { DEFAULT: 'hsl(var(--forest))', bg: 'hsl(var(--forest-bg))' },
+        caution: { DEFAULT: 'hsl(var(--caution))', bg: 'hsl(var(--caution-bg))' },
+        brick: { DEFAULT: 'hsl(var(--brick))', bg: 'hsl(var(--brick-bg))' },
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',

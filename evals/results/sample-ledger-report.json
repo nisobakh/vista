@@ -1,0 +1,303 @@
+{
+  "dataset": {
+    "file": "public/maria_transactions.csv",
+    "synthetic": true,
+    "delimiter": "\t",
+    "dataRows": 296,
+    "validRows": 296,
+    "invalidRows": 0,
+    "duplicateRows": 0,
+    "transferRows": 76,
+    "dateRange": {
+      "start": "2025-11-11",
+      "end": "2026-02-07",
+      "days": 89
+    },
+    "issues": []
+  },
+  "beforeAfter": {
+    "ninetyDayNet": {
+      "legacyDollars": 52525.19,
+      "correctedCents": 1674967
+    },
+    "last7DaysNet": {
+      "legacyDollars": 2937.59,
+      "correctedCents": 5844
+    },
+    "commaSeparatedCopyRowsParsed": {
+      "legacy": 0,
+      "corrected": 296
+    }
+  },
+  "summary": {
+    "period": {
+      "start": "2025-11-11",
+      "end": "2026-02-07",
+      "days": 89
+    },
+    "grossSalesCents": 3740784,
+    "refundsCents": -29707,
+    "processingFeesCents": -95498,
+    "operatingExpensesCents": -1940612,
+    "netOperatingCashFlowCents": 1674967,
+    "transfersExcludedCents": 3577552,
+    "operatingExpensesByCategory": {
+      "commissary_rent": -540000,
+      "insurance": -102000,
+      "maintenance": -148308,
+      "produce": -1029371,
+      "propane": -55500,
+      "supplies": -65433
+    }
+  },
+  "reconciliation": {
+    "salesNetOfFeesCents": 3645286,
+    "payoutsCents": 3577552,
+    "unsettledCents": 67734,
+    "salesAfterLastPayout": {
+      "cents": 67734,
+      "evidenceIds": [
+        "row-297"
+      ]
+    },
+    "reconciles": true,
+    "explanation": "Payouts match sales net of fees; the remainder is sales from the final day(s) not yet deposited."
+  },
+  "settlement": {
+    "method": "matched_payouts",
+    "lagDays": 2,
+    "lagDistribution": {
+      "1": 47,
+      "2": 29
+    },
+    "matchedPayouts": 76,
+    "totalPayouts": 76,
+    "pendingTotalCents": 67734,
+    "overdueTotalCents": 0
+  },
+  "detectedObligations": [
+    {
+      "label": "Monthly commissary kitchen rent",
+      "amountCents": 180000,
+      "schedule": {
+        "kind": "monthly",
+        "dayOfMonth": 1
+      },
+      "evidenceIds": [
+        "row-69",
+        "row-171",
+        "row-279"
+      ]
+    },
+    {
+      "label": "Monthly business insurance",
+      "amountCents": 34000,
+      "schedule": {
+        "kind": "monthly",
+        "dayOfMonth": 15
+      },
+      "evidenceIds": [
+        "row-18",
+        "row-114",
+        "row-218"
+      ]
+    },
+    {
+      "label": "Monthly propane refill",
+      "amountCents": 18500,
+      "schedule": {
+        "kind": "monthly",
+        "dayOfMonth": 20
+      },
+      "evidenceIds": [
+        "row-34",
+        "row-133",
+        "row-236"
+      ]
+    }
+  ],
+  "baseline": {
+    "window": {
+      "start": "2025-12-14",
+      "end": "2026-02-07",
+      "days": 56
+    },
+    "weekdays": [
+      {
+        "dayOfWeek": 0,
+        "name": "Sunday",
+        "observedDays": 8,
+        "meanGrossSalesCents": 57641,
+        "p25GrossSalesCents": 56489
+      },
+      {
+        "dayOfWeek": 1,
+        "name": "Monday",
+        "observedDays": 8,
+        "meanGrossSalesCents": 0,
+        "p25GrossSalesCents": 0
+      },
+      {
+        "dayOfWeek": 2,
+        "name": "Tuesday",
+        "observedDays": 8,
+        "meanGrossSalesCents": 32970,
+        "p25GrossSalesCents": 31574
+      },
+      {
+        "dayOfWeek": 3,
+        "name": "Wednesday",
+        "observedDays": 8,
+        "meanGrossSalesCents": 37293,
+        "p25GrossSalesCents": 35963
+      },
+      {
+        "dayOfWeek": 4,
+        "name": "Thursday",
+        "observedDays": 8,
+        "meanGrossSalesCents": 33241,
+        "p25GrossSalesCents": 31508
+      },
+      {
+        "dayOfWeek": 5,
+        "name": "Friday",
+        "observedDays": 8,
+        "meanGrossSalesCents": 53231,
+        "p25GrossSalesCents": 52246
+      },
+      {
+        "dayOfWeek": 6,
+        "name": "Saturday",
+        "observedDays": 8,
+        "meanGrossSalesCents": 64768,
+        "p25GrossSalesCents": 59638
+      }
+    ],
+    "refundRate": 0.01074,
+    "feeRate": 0.02521,
+    "variableExpensePerDayCents": 13605.27,
+    "assumptions": [
+      "Sales: average of each weekday over 56 days (2025-12-14 to 2026-02-07); days with no sales count as $0.",
+      "Refunds and processing fees: same share of sales as in that window.",
+      "Other expenses that are not scheduled bills: spread evenly per day at the window's average.",
+      "Scheduled bills: detected monthly bills plus any you enter, on their due dates."
+    ]
+  },
+  "illustrativeScenario": {
+    "assumptions": {
+      "startingBalanceCents": 410000,
+      "reserveCents": 100000,
+      "note": "User-entered values in the product; fixed here for reproducibility."
+    },
+    "baseline": {
+      "endingBalanceCents": 913508,
+      "minBalance": {
+        "cents": 396395,
+        "date": "2026-02-08"
+      },
+      "totals": {
+        "grossSalesCents": 1174217,
+        "depositsCents": 1156162,
+        "refundsCents": -11996,
+        "feesCents": -29601,
+        "variableExpensesCents": -408158,
+        "scheduledCents": -232500,
+        "purchasesCents": 0,
+        "netCents": 503508
+      }
+    },
+    "downside": {
+      "endingBalanceCents": 868292,
+      "minBalance": {
+        "cents": 396395,
+        "date": "2026-02-08"
+      },
+      "totals": {
+        "grossSalesCents": 1126161,
+        "depositsCents": 1110438,
+        "refundsCents": -11488,
+        "feesCents": -28392,
+        "variableExpensesCents": -408158,
+        "scheduledCents": -232500,
+        "purchasesCents": 0,
+        "netCents": 458292
+      }
+    },
+    "availableToSpend": {
+      "estimateCents": 296395,
+      "baselineCents": 296395
+    },
+    "purchase": {
+      "id": "p1",
+      "label": "Replacement generator",
+      "amountCents": 120000,
+      "date": "2026-02-10",
+      "verdict": "fits",
+      "baselineHeadroomCents": 258882,
+      "downsideHeadroomCents": 257771
+    }
+  },
+  "backtest": {
+    "cutoff": "2026-01-10",
+    "trainingWindow": {
+      "start": "2025-11-16",
+      "end": "2026-01-10",
+      "days": 56
+    },
+    "holdout": {
+      "start": "2026-01-11",
+      "end": "2026-02-07",
+      "days": 28
+    },
+    "weeks": [
+      {
+        "week": 1,
+        "start": "2026-01-11",
+        "end": "2026-01-17",
+        "actualGrossSalesCents": 289151,
+        "projectedGrossSalesCents": 288810,
+        "downsideGrossSalesCents": 281944,
+        "actualNetCents": 158287,
+        "projectedNetCents": 146659
+      },
+      {
+        "week": 2,
+        "start": "2026-01-18",
+        "end": "2026-01-24",
+        "actualGrossSalesCents": 307717,
+        "projectedGrossSalesCents": 288810,
+        "downsideGrossSalesCents": 281944,
+        "actualNetCents": 155157,
+        "projectedNetCents": 162158
+      },
+      {
+        "week": 3,
+        "start": "2026-01-25",
+        "end": "2026-01-31",
+        "actualGrossSalesCents": 318976,
+        "projectedGrossSalesCents": 288810,
+        "downsideGrossSalesCents": 281944,
+        "actualNetCents": 228564,
+        "projectedNetCents": 180659
+      },
+      {
+        "week": 4,
+        "start": "2026-02-01",
+        "end": "2026-02-07",
+        "actualGrossSalesCents": 286665,
+        "projectedGrossSalesCents": 288810,
+        "downsideGrossSalesCents": 281944,
+        "actualNetCents": 5844,
+        "projectedNetCents": 658
+      }
+    ],
+    "weeklySalesMAPE": 4.12,
+    "weeksActualSalesAtOrAboveDownside": 4,
+    "holdoutNet": {
+      "projectedCents": 490134,
+      "actualCents": 547852,
+      "errorCents": -57718
+    },
+    "caveat": "Synthetic sample data, single 28-day holdout. Not evidence of real-world accuracy."
+  }
+}

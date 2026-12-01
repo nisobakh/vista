@@ -1,87 +1,86 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { parseMariaTransactionsCsv, netLast7Days } from "@/lib/maria-transactions";
+import Link from "next/link";
+import { analyzeLedger, summarizeLedger, addDays, type LedgerAnalysis } from "@/lib/finance";
+import { buildWorkspace } from "@/lib/workspace/model";
+import { dollars, shortDate } from "@/lib/workspace/format";
 
-const BANK_BALANCE = 4100;
-const NEXT_BILL_AMOUNT = 1800;
-const NEXT_BILL_LABEL = "Commissary";
-const NEXT_BILL_DAYS = 6;
+// Same labelled sample assumptions as the workspace.
+const SAMPLE_BANK = 410_000;
+const SAMPLE_RESERVE = 100_000;
 
+/**
+ * Phone-widget concept: the one number a bank app doesn't show. Computed by
+ * the same engine as the workspace, from the sample file.
+ */
 export default function WidgetPage() {
-  const [net7, setNet7] = useState<number | null>(null);
-
+  const [analysis, setAnalysis] = useState<LedgerAnalysis | null>(null);
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
     fetch("/maria_transactions.csv")
-      .then((res) => res.text())
-      .then((text) => {
-        const txs = parseMariaTransactionsCsv(text);
-        setNet7(netLast7Days(txs));
-      })
-      .catch(() => setNet7(0));
+      .then((r) => r.text())
+      .then((t) => setAnalysis(analyzeLedger(t)))
+      .catch(() => setFailed(true));
   }, []);
 
-  const realBalance = BANK_BALANCE - NEXT_BILL_AMOUNT;
-  const isHealthy = realBalance > 500;
+  if (failed) return <p className="p-8 text-brick">The sample file couldn&apos;t be loaded.</p>;
+  if (!analysis?.baseline) return <p className="p-8 text-ink-2" role="status">Loading…</p>;
+
+  const m = buildWorkspace(analysis, {
+    bankBalanceCents: SAMPLE_BANK,
+    reserveCents: SAMPLE_RESERVE,
+    manualObligations: [],
+    disabledObligationIds: [],
+    revenueChangePct: 0,
+    variableExpenseChangePct: 0,
+    decision: null,
+  });
+  const available = m.before!.available.estimateCents;
+  const next = m.upcoming[0];
+  const end = analysis.baseline.asOf;
+  const net7 = summarizeLedger(analysis.ingest.transactions, { start: addDays(end, -6), end }).netOperatingCashFlow.cents;
 
   return (
-    <div className="min-h-screen bg-[#f5f0eb] flex items-center justify-center px-4">
-      <div className="w-full max-w-sm space-y-6">
-        <div className="text-center">
-          <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#7a5d45]/80">Vista</p>
-          <p className="mt-1 text-sm text-[#6b5543]">Real-Balance Widget Preview</p>
-        </div>
-        <div className="rounded-2xl bg-white shadow-sm overflow-hidden">
-          <div className="px-5 pt-5 pb-3">
-            <p className="text-xs font-medium uppercase tracking-wider text-[#7a5d45]/70">{"Maria's Tacos"}</p>
-            <p className="mt-0.5 text-[11px] text-[#9a7d6b]">What you can actually spend</p>
-          </div>
-          <div className="px-5 pb-4">
-            <p className={`font-mono text-5xl font-bold tabular-nums tracking-tight ${isHealthy ? "text-[#1a6b3c]" : "text-[#b84c38]"}`}>
-              ${realBalance.toLocaleString()}
-            </p>
-            <p className="mt-1.5 text-xs text-[#7a5d45]">Bank balance after upcoming bills</p>
-          </div>
-          <div className="border-t border-black/5" />
-          <div className="px-5 py-4 space-y-2">
-            <div className="flex items-center justify-between">
-              <span className="text-xs text-[#7a5d45]">Bank balance</span>
-              <span className="font-mono text-xs font-medium text-[#3f2e21]">${BANK_BALANCE.toLocaleString()}</span>
-            </div>
-            <div className="flex items-center justify-between">
-              <span className="text-xs text-[#7a5d45]">{NEXT_BILL_LABEL} in {NEXT_BILL_DAYS} days</span>
-              <span className="font-mono text-xs font-medium text-[#b84c38]">-${NEXT_BILL_AMOUNT.toLocaleString()}</span>
-            </div>
-            <div className="border-t border-black/5 pt-2 flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#3f2e21]">Real balance</span>
-              <span className={`font-mono text-xs font-bold ${isHealthy ? "text-[#1a6b3c]" : "text-[#b84c38]"}`}>
-                ${realBalance.toLocaleString()}
-              </span>
-            </div>
-          </div>
-        </div>
-        <div className="rounded-xl bg-white/60 px-4 py-4 space-y-3">
-          <p className="text-xs font-semibold text-[#3f2e21]">What this replaces</p>
-          <p className="text-xs leading-relaxed text-[#6b5543]">
-            Most food truck owners check their bank app 4-5 times a day.
-            That number shows $4,100 and feels okay but it does not account
-            for the commissary bill landing in 6 days.
+    <div className="flex min-h-screen items-center justify-center bg-paper px-4 py-10">
+      <div className="w-full max-w-[340px] space-y-6">
+        <p className="text-center text-[13px] text-ink-3">Widget concept · sample data (Maria&apos;s Tacos)</p>
+        <div className="rounded-[20px] border border-rule bg-[hsl(var(--surface))] p-5 shadow-[0_10px_30px_-18px_rgba(42,33,27,0.35)]">
+          <p className="text-[13px] text-ink-2">Safe to spend today</p>
+          <p className={`num figure-xl mt-1 text-[48px] font-semibold leading-none ${available > 0 ? "text-forest" : "text-brick"}`}>
+            {dollars(available)}
           </p>
-          <p className="text-xs leading-relaxed text-[#6b5543]">
-            The real-balance widget shows the number your bank app should
-            show you but does not. Designed to live on a phone home screen.
-          </p>
+          <dl className="num mt-4 space-y-1.5 border-t border-rule pt-3 text-[13px]">
+            <div className="flex justify-between">
+              <dt className="text-ink-2">In the bank</dt>
+              <dd className="text-ink">{dollars(SAMPLE_BANK)}</dd>
+            </div>
+            {next && (
+              <div className="flex justify-between">
+                <dt className="text-ink-2">
+                  Next bill: {next.obligation.label.replace(/^Monthly /, "")}, {shortDate(next.date)}
+                </dt>
+                <dd className="text-ink">−{dollars(next.obligation.amountCents)}</dd>
+              </div>
+            )}
+            <div className="flex justify-between">
+              <dt className="text-ink-2">Reserve kept</dt>
+              <dd className="text-ink">{dollars(SAMPLE_RESERVE)}</dd>
+            </div>
+            <div className="flex justify-between">
+              <dt className="text-ink-2">Net last 7 days</dt>
+              <dd className="text-ink">{dollars(net7)}</dd>
+            </div>
+          </dl>
         </div>
-        <div className="rounded-xl bg-white/60 px-4 py-3 flex items-center justify-between">
-          <span className="text-xs text-[#7a5d45]">Net last 7 days</span>
-          <span className="font-mono text-sm font-semibold text-[#1a6b3c]">
-            {net7 === null ? "..." : `+$${net7.toLocaleString()}`}
-          </span>
-        </div>
-        <p className="text-center text-xs text-[#9a7d6b]">
-          <a href="/dashboard?demo=true" className="underline underline-offset-2 hover:text-[#6b5543]">
-            See full 4-week outlook
-          </a>
+        <p className="text-[14px] leading-relaxed text-ink-2">
+          The food truck owners we interviewed checked their bank app several times a day. The balance felt like information, but it
+          didn&apos;t subtract the bills about to land. This is the number it should show.
+        </p>
+        <p className="text-center text-[14px]">
+          <Link href="/dashboard?demo=true" className="font-medium text-ink underline decoration-rule underline-offset-[3px]">
+            Open the full workspace
+          </Link>
         </p>
       </div>
     </div>

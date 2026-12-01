@@ -1,18 +1,19 @@
 import React from "react"
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, JetBrains_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
 
-const _dmSans = DM_Sans({
+// One workhorse UI face for text and figures (tabular numerals enabled globally); its mono for row ids.
+const _sans = Geist({
   subsets: ["latin"],
-  variable: "--font-dm-sans",
+  variable: "--font-sans",
 });
 
-const _jetbrainsMono = JetBrains_Mono({
+const _mono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
+  variable: "--font-mono",
 });
 
 export const metadata: Metadata = {
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f5f0eb",
+  themeColor: "#0d1321",
   width: "device-width",
   initialScale: 1,
 };
@@ -49,9 +50,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    // suppressHydrationWarning: browser extensions add attributes to <html> before React
+    // loads (seen: speedupyoutubeads), which showed as a red dev-overlay issue. Only this element's attributes are exempt.
+    <html lang="en" suppressHydrationWarning>
       <body
-        className={`${_dmSans.variable} ${_jetbrainsMono.variable} font-sans antialiased`}
+        className={`${_sans.variable} ${_mono.variable} font-sans antialiased`}
       >
         {children}
         <Analytics />

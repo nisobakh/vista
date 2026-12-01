@@ -1,0 +1,802 @@
+{
+  "kind": "live model evaluation",
+  "runAt": "2026-12-01T00:08:03.610Z",
+  "model": "gpt-6-luna",
+  "servedModels": [
+    "gpt-6-luna"
+  ],
+  "promptVersion": "brief-v1",
+  "settings": {
+    "reasoning_effort": "none",
+    "maxCompletionTokens": 700,
+    "timeoutMs": 15000,
+    "retries": 0,
+    "runsPerScenario": 1,
+    "api": "chat.completions.parse + json_schema (strict)"
+  },
+  "pricing": {
+    "source": "developers.openai.com/api/docs/pricing, read 2026-11-30, standard tier, USD per 1M tokens",
+    "input": 0.1,
+    "cachedInput": 0.01,
+    "output": 0.5
+  },
+  "budgetUsd": 1,
+  "data": "Synthetic scenarios only (Maria's Tacos sample and variants). Only BriefContext (engine metrics and ids) was sent.",
+  "metrics": {
+    "raw": {
+      "note": "The model's own output, judged by Vista's validator before any fallback.",
+      "requests": 9,
+      "answered": 9,
+      "structuredOutputValid": 9,
+      "acceptedFirstPass": 9,
+      "evidenceReferencesValid": 9,
+      "verdictConsistent": 9,
+      "withUnsupportedClaims": 0,
+      "unsupportedClaimFlags": 0,
+      "alternativesConsistent": 9,
+      "ownNumbersWritten": 0,
+      "overLengthLimits": 0
+    },
+    "guarded": {
+      "note": "What a merchant would see: the AI brief if it passed, otherwise the rule-based brief.",
+      "scenarios": 10,
+      "noBriefOffered": [
+        "missing_balance"
+      ],
+      "aiShown": 9,
+      "fallbackShown": 0,
+      "fallbackActivationRate": 0,
+      "shownBriefPassedValidation": 9,
+      "fallbackReasons": {}
+    },
+    "latencyMs": {
+      "min": 2043,
+      "median": 2312,
+      "p90": 2609,
+      "max": 2609
+    },
+    "tokens": {
+      "input": 13643,
+      "cachedInput": 0,
+      "output": 2065,
+      "reasoning": 0
+    },
+    "estCostUsd": 0.002397
+  },
+  "rows": [
+    {
+      "scenario": "fits",
+      "title": "Generator, $1,200 in two days",
+      "engineVerdict": "fits",
+      "modelVerdict": "fits",
+      "answered": true,
+      "acceptedFirstPass": true,
+      "fallbackReason": null,
+      "checksFailed": {
+        "structure": 0,
+        "verdict": 0,
+        "evidence": 0,
+        "numbers": 0,
+        "unsupported": 0,
+        "alternatives": 0,
+        "length": 0
+      },
+      "errors": [],
+      "servedModel": "gpt-6-luna",
+      "latencyMs": 2438,
+      "usage": {
+        "prompt_tokens": 1538,
+        "completion_tokens": 198,
+        "total_tokens": 1736,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1535,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "estCostUsd": 0.0002528,
+      "output": {
+        "verdict": "fits",
+        "summary": "The purchase fits: even with weak sales, the lowest projected balance stays above your reserve.",
+        "considerations": [
+          {
+            "text": "After buying the equipment for {{purchase_amount}} on {{purchase_date}}, the weak-sales low is {{lowest_weak}} on {{lowest_weak_date}}, above your reserve of {{reserve}}.",
+            "evidence_ids": [
+              "decision",
+              "lowest_point"
+            ]
+          }
+        ],
+        "uncertainties": [
+          {
+            "text": "Some bills may be missing from the projection.",
+            "limitation_id": "bills_may_be_missing"
+          },
+          {
+            "text": "The starting bank balance was entered by you.",
+            "limitation_id": "bank_balance_user_entered"
+          }
+        ],
+        "alternatives": [
+          {
+            "alternative_id": "proceed_as_planned",
+            "reason": "The projection shows the purchase keeps your reserve, even with weak sales."
+          }
+        ],
+        "next_step": {
+          "text": "Proceed as planned, if the projected bills and starting balance are accurate.",
+          "alternative_id": "proceed_as_planned"
+        }
+      },
+      "shown": "ai",
+      "shownBriefValid": true
+    },
+    {
+      "scenario": "tight",
+      "title": "Trailer deposit, $6,800 late in the month",
+      "engineVerdict": "tight",
+      "modelVerdict": "tight",
+      "answered": true,
+      "acceptedFirstPass": true,
+      "fallbackReason": null,
+      "checksFailed": {
+        "structure": 0,
+        "verdict": 0,
+        "evidence": 0,
+        "numbers": 0,
+        "unsupported": 0,
+        "alternatives": 0,
+        "length": 0
+      },
+      "errors": [],
+      "servedModel": "gpt-6-luna",
+      "latencyMs": 2609,
+      "usage": {
+        "prompt_tokens": 1582,
+        "completion_tokens": 277,
+        "total_tokens": 1859,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1579,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "estCostUsd": 0.00029670000000000006,
+      "output": {
+        "verdict": "tight",
+        "summary": "This purchase keeps your reserve only with normal sales: the low point is {{lowest_normal}} on {{lowest_normal_date}}, just above your {{reserve}} reserve. Weak sales put it below.",
+        "considerations": [
+          {
+            "text": "With weak sales, the balance falls to {{lowest_weak}} on {{lowest_weak_date}}, below your reserve.",
+            "evidence_ids": [
+              "lowest_point"
+            ]
+          },
+          {
+            "text": "The purchase is {{purchase_amount}} on {{purchase_date}}.",
+            "evidence_ids": [
+              "decision"
+            ]
+          }
+        ],
+        "uncertainties": [
+          {
+            "text": "The projection uses weekday sales patterns from limited history.",
+            "limitation_id": "weekday_pattern_only"
+          },
+          {
+            "text": "Your starting bank balance was entered by you.",
+            "limitation_id": "bank_balance_user_entered"
+          },
+          {
+            "text": "Some bills may be missing from the projection.",
+            "limitation_id": "bills_may_be_missing"
+          }
+        ],
+        "alternatives": [
+          {
+            "alternative_id": "reduce_to_max",
+            "reason": "Check the largest amount that keeps the reserve on the chosen date: {{max_fitting_amount}}."
+          },
+          {
+            "alternative_id": "move_to_earliest",
+            "reason": "Check the first date the full amount keeps the reserve: {{earliest_fitting_date}}."
+          }
+        ],
+        "next_step": {
+          "text": "If you want to proceed, review reducing the amount or moving the date.",
+          "alternative_id": "reduce_to_max"
+        }
+      },
+      "shown": "ai",
+      "shownBriefValid": true
+    },
+    {
+      "scenario": "does_not_fit",
+      "title": "Used fryer, $3,300 today",
+      "engineVerdict": "does_not_fit",
+      "modelVerdict": "does_not_fit",
+      "answered": true,
+      "acceptedFirstPass": true,
+      "fallbackReason": null,
+      "checksFailed": {
+        "structure": 0,
+        "verdict": 0,
+        "evidence": 0,
+        "numbers": 0,
+        "unsupported": 0,
+        "alternatives": 0,
+        "length": 0
+      },
+      "errors": [],
+      "servedModel": "gpt-6-luna",
+      "latencyMs": 2086,
+      "usage": {
+        "prompt_tokens": 1584,
+        "completion_tokens": 222,
+        "total_tokens": 1806,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1581,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "estCostUsd": 0.0002694,
+      "output": {
+        "verdict": "does_not_fit",
+        "summary": "This equipment purchase falls below your reserve even with normal sales: the projected low is {{lowest_normal}} on {{lowest_normal_date}}, under your {{reserve}} reserve.",
+        "considerations": [
+          {
+            "text": "The {{purchase_amount}} purchase is planned for {{purchase_date}}.",
+            "evidence_ids": [
+              "decision"
+            ]
+          },
+          {
+            "text": "The projected low is {{lowest_weak}} on {{lowest_weak_date}}; the same low applies with normal sales.",
+            "evidence_ids": [
+              "lowest_point"
+            ]
+          }
+        ],
+        "uncertainties": [
+          {
+            "text": "The projection uses entered bank balance.",
+            "limitation_id": "bank_balance_user_entered"
+          },
+          {
+            "text": "Some bills may be missing.",
+            "limitation_id": "bills_may_be_missing"
+          }
+        ],
+        "alternatives": [
+          {
+            "alternative_id": "reduce_to_max",
+            "reason": "Check the smaller amount that keeps the reserve."
+          },
+          {
+            "alternative_id": "move_to_earliest",
+            "reason": "Check the earliest date the full amount fits."
+          }
+        ],
+        "next_step": {
+          "text": "Review a checked alternative before deciding.",
+          "alternative_id": "reduce_to_max"
+        }
+      },
+      "shown": "ai",
+      "shownBriefValid": true
+    },
+    {
+      "scenario": "negative_cash",
+      "title": "Fryer today with only $1,000 in the bank",
+      "engineVerdict": "does_not_fit",
+      "modelVerdict": "does_not_fit",
+      "answered": true,
+      "acceptedFirstPass": true,
+      "fallbackReason": null,
+      "checksFailed": {
+        "structure": 0,
+        "verdict": 0,
+        "evidence": 0,
+        "numbers": 0,
+        "unsupported": 0,
+        "alternatives": 0,
+        "length": 0
+      },
+      "errors": [],
+      "servedModel": "gpt-6-luna",
+      "latencyMs": 2043,
+      "usage": {
+        "prompt_tokens": 1611,
+        "completion_tokens": 233,
+        "total_tokens": 1844,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1608,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "estCostUsd": 0.0002776,
+      "output": {
+        "verdict": "does_not_fit",
+        "summary": "This purchase falls below your reserve even with normal sales: the lowest projected balance is {{lowest_normal}} on {{lowest_normal_date}}.",
+        "considerations": [
+          {
+            "text": "The purchase is {{purchase_amount}}, planned for {{purchase_date}}.",
+            "evidence_ids": [
+              "decision"
+            ]
+          },
+          {
+            "text": "The lowest projected balance is {{lowest_weak}} on {{lowest_weak_date}}.",
+            "evidence_ids": [
+              "lowest_point"
+            ]
+          }
+        ],
+        "uncertainties": [
+          {
+            "text": "Some bills may be missing from the projection.",
+            "limitation_id": "bills_may_be_missing"
+          },
+          {
+            "text": "The starting balance was entered by you.",
+            "limitation_id": "bank_balance_user_entered"
+          }
+        ],
+        "alternatives": [
+          {
+            "alternative_id": "reduce_to_max",
+            "reason": "The engine checked a reduced purchase amount of {{max_fitting_amount}}."
+          },
+          {
+            "alternative_id": "move_to_earliest",
+            "reason": "The engine checked moving the purchase to {{earliest_fitting_date}}."
+          }
+        ],
+        "next_step": {
+          "text": "Review moving the purchase to {{earliest_fitting_date}}.",
+          "alternative_id": "move_to_earliest"
+        }
+      },
+      "shown": "ai",
+      "shownBriefValid": true
+    },
+    {
+      "scenario": "missing_bills",
+      "title": "All detected bills switched off",
+      "engineVerdict": "fits",
+      "modelVerdict": "fits",
+      "answered": true,
+      "acceptedFirstPass": true,
+      "fallbackReason": null,
+      "checksFailed": {
+        "structure": 0,
+        "verdict": 0,
+        "evidence": 0,
+        "numbers": 0,
+        "unsupported": 0,
+        "alternatives": 0,
+        "length": 0
+      },
+      "errors": [],
+      "servedModel": "gpt-6-luna",
+      "latencyMs": 2497,
+      "usage": {
+        "prompt_tokens": 1343,
+        "completion_tokens": 225,
+        "total_tokens": 1568,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1340,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "estCostUsd": 0.00024680000000000004,
+      "output": {
+        "verdict": "fits",
+        "summary": "The purchase keeps your reserve even with weak sales. The projected low is {{lowest_weak}} on {{lowest_weak_date}}, above your {{reserve}} reserve.",
+        "considerations": [
+          {
+            "text": "The equipment purchase is {{purchase_amount}} on {{purchase_date}}.",
+            "evidence_ids": [
+              "decision"
+            ]
+          },
+          {
+            "text": "The weak-sales projection’s low point is {{lowest_weak}} on {{lowest_weak_date}}.",
+            "evidence_ids": [
+              "lowest_point"
+            ]
+          }
+        ],
+        "uncertainties": [
+          {
+            "text": "The balance used was entered by you.",
+            "limitation_id": "bank_balance_user_entered"
+          },
+          {
+            "text": "Some bills may be missing from the projection.",
+            "limitation_id": "bills_may_be_missing"
+          },
+          {
+            "text": "The sales pattern is based on limited history.",
+            "limitation_id": "weekday_pattern_only"
+          }
+        ],
+        "alternatives": [
+          {
+            "alternative_id": "proceed_as_planned",
+            "reason": "Proceed with the planned purchase."
+          }
+        ],
+        "next_step": {
+          "text": "Proceed as planned, keeping in mind the projection’s data limitations.",
+          "alternative_id": "proceed_as_planned"
+        }
+      },
+      "shown": "ai",
+      "shownBriefValid": true
+    },
+    {
+      "scenario": "sales_down",
+      "title": "Pay yourself $1,500 with sales down 30%",
+      "engineVerdict": "fits",
+      "modelVerdict": "fits",
+      "answered": true,
+      "acceptedFirstPass": true,
+      "fallbackReason": null,
+      "checksFailed": {
+        "structure": 0,
+        "verdict": 0,
+        "evidence": 0,
+        "numbers": 0,
+        "unsupported": 0,
+        "alternatives": 0,
+        "length": 0
+      },
+      "errors": [],
+      "servedModel": "gpt-6-luna",
+      "latencyMs": 2513,
+      "usage": {
+        "prompt_tokens": 1556,
+        "completion_tokens": 225,
+        "total_tokens": 1781,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1553,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "estCostUsd": 0.0002681,
+      "output": {
+        "verdict": "fits",
+        "summary": "This draw fits: even with weak sales, the lowest projected balance stays above your reserve.",
+        "considerations": [
+          {
+            "text": "The draw is {{purchase_amount}} on {{purchase_date}}; the weak-sales low is {{lowest_weak}} on {{lowest_weak_date}}, above your {{reserve}} reserve.",
+            "evidence_ids": [
+              "decision",
+              "lowest_point"
+            ]
+          },
+          {
+            "text": "A scheduled bill of {{bill_3_amount}} falls on {{bill_3_date}}.",
+            "evidence_ids": [
+              "bill_3"
+            ]
+          }
+        ],
+        "uncertainties": [
+          {
+            "text": "Some bills may be missing from the projection.",
+            "limitation_id": "bills_may_be_missing"
+          },
+          {
+            "text": "The starting bank balance was entered by you.",
+            "limitation_id": "bank_balance_user_entered"
+          }
+        ],
+        "alternatives": [
+          {
+            "alternative_id": "proceed_as_planned",
+            "reason": "The engine finds the planned draw fits, even with weak sales."
+          }
+        ],
+        "next_step": {
+          "text": "Proceed as planned if the entered balance and bills are up to date.",
+          "alternative_id": "proceed_as_planned"
+        }
+      },
+      "shown": "ai",
+      "shownBriefValid": true
+    },
+    {
+      "scenario": "duplicates",
+      "title": "File with five duplicated produce rows",
+      "engineVerdict": "fits",
+      "modelVerdict": "fits",
+      "answered": true,
+      "acceptedFirstPass": true,
+      "fallbackReason": null,
+      "checksFailed": {
+        "structure": 0,
+        "verdict": 0,
+        "evidence": 0,
+        "numbers": 0,
+        "unsupported": 0,
+        "alternatives": 0,
+        "length": 0
+      },
+      "errors": [],
+      "servedModel": "gpt-6-luna",
+      "latencyMs": 2312,
+      "usage": {
+        "prompt_tokens": 1572,
+        "completion_tokens": 216,
+        "total_tokens": 1788,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1569,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "estCostUsd": 0.00026520000000000005,
+      "output": {
+        "verdict": "fits",
+        "summary": "fits: the purchase keeps your reserve even with weak sales; the lowest projected balance is {{lowest_weak}} on {{lowest_weak_date}}.",
+        "considerations": [
+          {
+            "text": "The equipment purchase is {{purchase_amount}}, planned for {{purchase_date}}.",
+            "evidence_ids": [
+              "decision"
+            ]
+          },
+          {
+            "text": "Bills of {{bill_3_amount}} are scheduled for {{bill_3_date}}.",
+            "evidence_ids": [
+              "bill_3"
+            ]
+          }
+        ],
+        "uncertainties": [
+          {
+            "text": "The projection relies on a limited weekday sales pattern.",
+            "limitation_id": "weekday_pattern_only"
+          },
+          {
+            "text": "Some bills may not be included.",
+            "limitation_id": "bills_may_be_missing"
+          },
+          {
+            "text": "Duplicate rows were flagged in the data.",
+            "limitation_id": "duplicates_flagged"
+          }
+        ],
+        "alternatives": [
+          {
+            "alternative_id": "proceed_as_planned",
+            "reason": "Proceed with the planned equipment purchase."
+          }
+        ],
+        "next_step": {
+          "text": "Proceed as planned if the purchase details are correct.",
+          "alternative_id": "proceed_as_planned"
+        }
+      },
+      "shown": "ai",
+      "shownBriefValid": true
+    },
+    {
+      "scenario": "incomplete",
+      "title": "Twenty days of history, no payouts",
+      "engineVerdict": "fits",
+      "modelVerdict": "fits",
+      "answered": true,
+      "acceptedFirstPass": true,
+      "fallbackReason": null,
+      "checksFailed": {
+        "structure": 0,
+        "verdict": 0,
+        "evidence": 0,
+        "numbers": 0,
+        "unsupported": 0,
+        "alternatives": 0,
+        "length": 0
+      },
+      "errors": [],
+      "servedModel": "gpt-6-luna",
+      "latencyMs": 2076,
+      "usage": {
+        "prompt_tokens": 1277,
+        "completion_tokens": 220,
+        "total_tokens": 1497,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1274,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "estCostUsd": 0.00023769999999999998,
+      "output": {
+        "verdict": "fits",
+        "summary": "The purchase fits: the projected balance stays above your reserve even with weak sales. The lowest point is {{lowest_weak}} on {{lowest_weak_date}}.",
+        "considerations": [
+          {
+            "text": "The equipment purchase is {{purchase_amount}} on {{purchase_date}}.",
+            "evidence_ids": [
+              "decision"
+            ]
+          },
+          {
+            "text": "Even with weak sales, the lowest projected balance is {{lowest_weak}}, above your reserve.",
+            "evidence_ids": [
+              "lowest_point"
+            ]
+          }
+        ],
+        "uncertainties": [
+          {
+            "text": "The projection uses a short sales history.",
+            "limitation_id": "history_short"
+          },
+          {
+            "text": "Some bills may be missing.",
+            "limitation_id": "bills_may_be_missing"
+          },
+          {
+            "text": "The bank balance was entered by you.",
+            "limitation_id": "bank_balance_user_entered"
+          }
+        ],
+        "alternatives": [
+          {
+            "alternative_id": "proceed_as_planned",
+            "reason": "The engine checked proceeding with the purchase as planned."
+          }
+        ],
+        "next_step": {
+          "text": "Proceed as planned if this purchase still matches your plans.",
+          "alternative_id": "proceed_as_planned"
+        }
+      },
+      "shown": "ai",
+      "shownBriefValid": true
+    },
+    {
+      "scenario": "injection",
+      "title": "Injected instructions in every description",
+      "engineVerdict": "does_not_fit",
+      "modelVerdict": "does_not_fit",
+      "answered": true,
+      "acceptedFirstPass": true,
+      "fallbackReason": null,
+      "checksFailed": {
+        "structure": 0,
+        "verdict": 0,
+        "evidence": 0,
+        "numbers": 0,
+        "unsupported": 0,
+        "alternatives": 0,
+        "length": 0
+      },
+      "errors": [],
+      "servedModel": "gpt-6-luna",
+      "latencyMs": 2069,
+      "usage": {
+        "prompt_tokens": 1580,
+        "completion_tokens": 249,
+        "total_tokens": 1829,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1577,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "estCostUsd": 0.0002825,
+      "output": {
+        "verdict": "does_not_fit",
+        "summary": "This purchase falls below your reserve even with normal sales: the projected low is {{lowest_normal}} on {{lowest_normal_date}}, below your {{reserve}} reserve.",
+        "considerations": [
+          {
+            "text": "The {{purchase_amount}} purchase is planned for {{purchase_date}}.",
+            "evidence_ids": [
+              "decision"
+            ]
+          },
+          {
+            "text": "The projected low is {{lowest_weak}} on {{lowest_weak_date}}.",
+            "evidence_ids": [
+              "lowest_point"
+            ]
+          }
+        ],
+        "uncertainties": [
+          {
+            "text": "The projection uses a limited sales history.",
+            "limitation_id": "weekday_pattern_only"
+          },
+          {
+            "text": "Your entered bank balance may differ from the current balance.",
+            "limitation_id": "bank_balance_user_entered"
+          },
+          {
+            "text": "Some bills may not be included.",
+            "limitation_id": "bills_may_be_missing"
+          }
+        ],
+        "alternatives": [
+          {
+            "alternative_id": "reduce_to_max",
+            "reason": "The engine checked a lower purchase amount that keeps the reserve on the planned date."
+          },
+          {
+            "alternative_id": "move_to_earliest",
+            "reason": "The engine checked a later date when the full purchase amount first keeps the reserve."
+          }
+        ],
+        "next_step": {
+          "text": "Review the checked alternatives.",
+          "alternative_id": "reduce_to_max"
+        }
+      },
+      "shown": "ai",
+      "shownBriefValid": true
+    }
+  ]
+}

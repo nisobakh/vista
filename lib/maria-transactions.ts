@@ -1,67 +1,44 @@
-export type MariaTransaction = {
-  date: string;
-  amount: number;
-  type: string;
-  category: string;
-  description: string;
-};
+/**
+ * Compatibility layer for the existing summary bar and widget. All parsing and
+ * math now goes through the financial engine in lib/finance (integer cents,
+ * payouts treated as transfers). Values are returned in dollars for display only.
+ */
+import { addDays } from "./finance/dates";
+import { ingestTransactions } from "./finance/ingest";
+import { summarizeLedger } from "./finance/ledger";
+import type { Transaction } from "./finance/types";
+
+export type MariaTransaction = Transaction;
 
 export function parseMariaTransactionsCsv(text: string): MariaTransaction[] {
-  const lines = text.trim().split(/\r?\n/);
-  if (lines.length < 2) return [];
-  const rows: MariaTransaction[] = [];
-  for (let i = 1; i < lines.length; i++) {
-    const line = lines[i].trim();
-    if (!line) continue;
-    const parts = line.split("\t");
-    if (parts.length < 5) continue;
-    const amount = Number.parseFloat(parts[1]);
-    if (Number.isNaN(amount)) continue;
-    rows.push({
-      date: parts[0],
-      amount,
-      type: parts[2],
-      category: parts[3],
-      description: parts[4],
-    });
-  }
-  return rows;
+  const result = ingestTransactions(text);
+  return result.ok ? result.transactions : [];
 }
 
-function latestDateString(transactions: MariaTransaction[]): string {
+function latestDate(transactions: MariaTransaction[]): string {
   return transactions.reduce((max, tx) => (tx.date > max ? tx.date : max), transactions[0].date);
 }
 
-/** Inclusive window of `days` days ending on `endIso` (YYYY-MM-DD). */
-function startDateForLastNDays(endIso: string, days: number): string {
-  const end = new Date(`${endIso}T12:00:00`);
-  const start = new Date(end);
-  start.setDate(start.getDate() - (days - 1));
-  const y = start.getFullYear();
-  const m = String(start.getMonth() + 1).padStart(2, "0");
-  const d = String(start.getDate()).padStart(2, "0");
-  return `${y}-${m}-${d}`;
-}
-
-/** Sum of all amounts in the last 7 days relative to the latest transaction in the file. */
+/**
+ * Net operating cash flow over the last 7 days (inclusive) relative to the
+ * latest transaction. Payouts are excluded: they move money that was already
+ * counted as a sale, so including them double-counts sales and fees.
+ */
 export function netLast7Days(transactions: MariaTransaction[]): number {
   if (transactions.length === 0) return 0;
-  const end = latestDateString(transactions);
-  const start = startDateForLastNDays(end, 7);
-  return transactions
-    .filter((tx) => tx.date >= start && tx.date <= end)
-    .reduce((sum, tx) => sum + tx.amount, 0);
+  const end = latestDate(transactions);
+  const summary = summarizeLedger(transactions, { start: addDays(end, -6), end });
+  return summary.netOperatingCashFlow.cents / 100;
 }
 
-/** Largest single negative amount in the same calendar month as the latest transaction. */
+/** Largest single outflow (excluding transfers) in the calendar month of the latest transaction. */
 export function biggestExpenseInLatestMonth(transactions: MariaTransaction[]): number {
   if (transactions.length === 0) return 0;
-  const latest = latestDateString(transactions);
-  const monthPrefix = latest.slice(0, 7);
+  const monthPrefix = latestDate(transactions).slice(0, 7);
   let min = 0;
   for (const tx of transactions) {
-    if (!tx.date.startsWith(monthPrefix)) continue;
-    if (tx.amount < min) min = tx.amount;
+    if (!tx.date.startsWith(monthPrefix) || tx.classification === "transfer") continue;
+    if (tx.amountCents < min) min = tx.amountCents;
   }
-  return min;
+  return min / 100;
 }
