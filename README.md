@@ -18,7 +18,7 @@ More screenshots: [stress scenario](docs/screenshots/stress-scenario-laptop.jpg)
 
 ## Why it exists
 
-Before writing code, I interviewed five food truck owners in Bastrop and Austin, TX, at their trucks, about their last few days of business. Every owner knew their bank balance; none could say confidently whether a big purchase was safe this month. The balance looked like information but left out what mattered: card sales still on their way to the bank, rent due next week, and how much cushion they wanted to keep.
+Before writing code, I interviewed five food truck owners at their trucks about their last few days of business. Every owner knew their bank balance; none could say confidently whether a big purchase was safe this month. The balance looked like information but left out what mattered: card sales still on their way to the bank, rent due next week, and how much cushion they wanted to keep.
 
 Early versions summarised past spending and failed the same test: the owner still had to interpret them. Vista now looks forward and answers a specific question about a specific decision.
 

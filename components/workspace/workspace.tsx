@@ -109,7 +109,7 @@ export function Workspace({ dataset, initialAnalysis }: { dataset: Dataset; init
             {isSample ? (
               <>
                 <span className="hidden sm:inline">
-                  <span className="text-white">Maria&apos;s Tacos</span> · food truck, Austin{" "}
+                  <span className="text-white">Maria&apos;s Tacos</span> · food truck{" "}
                 </span>
                 <span className="ml-1 rounded-[4px] bg-white/10 px-1.5 py-0.5 text-[11px] font-medium text-white/80">
                   <span className="sm:hidden">Sample data</span>
@@ -246,7 +246,7 @@ export function Workspace({ dataset, initialAnalysis }: { dataset: Dataset; init
             </button>
             . It&apos;s a planning estimate, not a guarantee or financial advice.
             {isSample &&
-              " Maria's Tacos is synthetic sample data. Vista itself was shaped by interviews with five food truck owners in Bastrop and Austin, TX."}
+              " Maria's Tacos is synthetic sample data. Vista itself was shaped by interviews with five food truck owners."}
           </p>
         </footer>
       </main>

@@ -164,7 +164,7 @@ export default function Page() {
               </Principle>
             </div>
             <p className="mt-14 max-w-[70ch] border-t border-rule pt-8 text-[14px] leading-relaxed text-ink-2">
-              Vista started with interviews with five food truck owners in Bastrop and Austin, TX. Every one knew their bank balance; none
+              Vista started with interviews with five food truck owners. Every one knew their bank balance; none
               could say with confidence whether a big purchase was safe this month. That&apos;s the one question Vista answers.
             </p>
           </div>

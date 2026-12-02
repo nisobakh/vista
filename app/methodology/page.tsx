@@ -42,7 +42,7 @@ export default function MethodologyPage() {
 
         <Section id="why" title="Where it started">
           <p>
-            Vista began with interviews with five food truck owners in Bastrop and Austin, TX. Every owner knew their bank balance; none
+            Vista began with interviews with five food truck owners. Every owner knew their bank balance; none
             could say confidently whether they were ahead or behind. Early versions summarised past spending and failed the same test:
             they needed interpreting. Vista now looks forward and answers in plain words.
           </p>
